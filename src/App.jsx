@@ -11,6 +11,7 @@ const initialOptions = {
   uppercase: true,
   numbers: true,
   symbols: true,
+  excludeAmbiguous: false,
 }
 
 function createInitialPassword() {
@@ -41,14 +42,26 @@ function App() {
     }
   }
 
+  function updateOptions(nextOptions) {
+    setOptions(nextOptions)
+    if (!Object.keys(nextOptions).some((key) => key !== 'excludeAmbiguous' && nextOptions[key])) {
+      setPassword('')
+      setGenerationError('Select at least one character type to generate a password.')
+      setNotice('')
+    } else {
+      setGenerationError('')
+    }
+  }
+
   async function copyPassword(value) {
     try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard access is unavailable.')
       await navigator.clipboard.writeText(value)
       setNotice('Password copied to clipboard.')
       setGenerationError('')
     } catch {
-      setNotice('')
-      setGenerationError('Clipboard access is unavailable. You can select and copy the password instead.')
+      setNotice('Clipboard access is unavailable. Select the password text and copy it manually.')
+      setGenerationError('')
     }
   }
 
@@ -65,6 +78,13 @@ function App() {
 
   async function copySavedPassword(value) {
     await copyPassword(value)
+  }
+
+  function deleteSavedPassword(id) {
+    if (savedPasswords.deletePassword(id)) {
+      setNotice('Saved entry deleted from this device.')
+      setGenerationError('')
+    }
   }
 
   return (
@@ -96,26 +116,25 @@ function App() {
             length={length}
             options={options}
             onLengthChange={setLength}
-            onOptionsChange={setOptions}
+            onOptionsChange={updateOptions}
             onGenerate={regenerate}
             onCopy={copyPassword}
             onSave={savePassword}
-            error={generationError}
           />
 
-          {notice && (
-            <p aria-live="polite" role="status" className="mt-4 text-center text-sm font-medium text-emerald-700">
-              {notice}
+          {(notice || generationError) && (
+            <p aria-live="polite" role="status" className={`mt-4 text-center text-sm font-medium ${generationError ? 'text-rose-700' : 'text-emerald-700'}`}>
+              {notice || generationError}
             </p>
           )}
           <SavedPasswords
             passwords={savedPasswords.passwords}
             error={savedPasswords.error}
-            onDelete={savedPasswords.deletePassword}
+            onDelete={deleteSavedPassword}
             onCopy={copySavedPassword}
           />
           <TipsCard />
-          <footer className="mt-10 border-t border-slate-200/80 pt-5 text-center text-xs text-slate-400">
+          <footer className="mt-10 border-t border-slate-200/80 pt-5 text-center text-xs text-slate-500">
             Made for your peace of mind <span aria-hidden="true">·</span> No accounts, no servers, no tracking
           </footer>
         </main>
