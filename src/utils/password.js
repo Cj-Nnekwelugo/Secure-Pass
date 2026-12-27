@@ -5,6 +5,20 @@ const characterSets = {
   symbols: '!@#$%^&*()-_=+[]{};:,.?/|~',
 }
 
+const ambiguousCharacters = new Set('Il1O0|')
+
+function getCharacterSets(options) {
+  return Object.keys(characterSets)
+    .filter((key) => options?.[key])
+    .map((key) => {
+      const characters = characterSets[key]
+      return options?.excludeAmbiguous
+        ? [...characters].filter((character) => !ambiguousCharacters.has(character)).join('')
+        : characters
+    })
+    .filter((set) => set.length > 0)
+}
+
 function randomInteger(max) {
   const cryptoApi = globalThis.crypto
   if (!cryptoApi?.getRandomValues) {
@@ -25,9 +39,7 @@ export function generatePassword(length, options) {
     throw new Error('Choose a password length between 8 and 40 characters.')
   }
 
-  const sets = Object.keys(characterSets)
-    .filter((key) => options[key])
-    .map((key) => characterSets[key])
+  const sets = getCharacterSets(options)
 
   if (sets.length === 0) {
     throw new Error('Select at least one character type to generate a password.')
@@ -48,9 +60,10 @@ export function generatePassword(length, options) {
 }
 
 export function getPasswordStrength(length, options) {
-  const poolSize = Object.keys(characterSets)
-    .filter((key) => options[key])
-    .reduce((total, key) => total + characterSets[key].length, 0)
+  const sets = getCharacterSets(options)
+  if (sets.length === 0) return { label: 'Unavailable', score: 0 }
+
+  const poolSize = sets.reduce((total, set) => total + set.length, 0)
   const entropy = poolSize ? length * Math.log2(poolSize) : 0
 
   if (entropy < 40) return { label: 'Weak', score: 1 }
