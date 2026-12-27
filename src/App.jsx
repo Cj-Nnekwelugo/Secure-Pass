@@ -136,6 +136,9 @@ function App() {
           <TipsCard />
           <footer className="mt-10 border-t border-slate-200/80 pt-5 text-center text-xs text-slate-500">
             Made for your peace of mind <span aria-hidden="true">·</span> No accounts, no servers, no tracking
+            <span aria-hidden="true"> · </span>
+            <span className="footer-signature">Cj</span>
+            <p>Designed by <a href="https://cjnnekwelugo.vercel.app/" className="text-violet-600 hover:text-violet-700">CJ</a></p>
           </footer>
         </main>
       </div>
