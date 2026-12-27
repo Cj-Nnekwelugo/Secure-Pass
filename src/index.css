@@ -1,1 +1,18 @@
 @import "tailwindcss";
+
+.footer-signature:hover {
+  animation: footer-blink 0.8s steps(2, start) infinite;
+  text-decoration: underline;
+}
+
+@keyframes footer-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-signature:hover {
+    animation: none;
+  }
+}
