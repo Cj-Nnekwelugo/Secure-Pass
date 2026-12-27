@@ -9,6 +9,8 @@ const characterOptions = [
   { key: 'symbols', label: 'Symbols', example: '#$&' },
 ]
 
+const optionKeys = characterOptions.map(({ key }) => key)
+
 function PasswordGenerator({
   password,
   length,
@@ -18,7 +20,6 @@ function PasswordGenerator({
   onGenerate,
   onCopy,
   onSave,
-  error,
 }) {
   const [label, setLabel] = useState('')
 
@@ -30,6 +31,8 @@ function PasswordGenerator({
   function toggleOption(key) {
     onOptionsChange({ ...options, [key]: !options[key] })
   }
+
+  const hasCharacterType = optionKeys.some((key) => options[key])
 
   return (
     <section aria-labelledby="generator-title" className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xl shadow-slate-200/50">
@@ -50,7 +53,7 @@ function PasswordGenerator({
               aria-label="Generated password"
               className="min-w-0 flex-1 break-all font-mono text-lg font-medium tracking-wide text-white sm:text-[22px]"
             >
-              {password || <span className="text-sm font-normal text-slate-400">Choose at least one character type</span>}
+              {password || <span className="text-sm font-normal text-slate-300">Choose at least one character type</span>}
             </output>
             <button
               type="button"
@@ -67,7 +70,8 @@ function PasswordGenerator({
           <button
             type="button"
             onClick={onGenerate}
-            className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-violet-500 px-5 text-sm font-semibold text-white shadow-lg shadow-violet-950/25 transition hover:bg-violet-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[.99]"
+            disabled={!hasCharacterType}
+            className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-violet-500 px-5 text-sm font-semibold text-white shadow-lg shadow-violet-950/25 transition hover:bg-violet-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[.99] disabled:cursor-not-allowed disabled:bg-slate-500 disabled:shadow-none"
           >
             <Icon name="refresh" className="h-[17px] w-[17px]" />
             Generate password
@@ -91,9 +95,9 @@ function PasswordGenerator({
           value={length}
           onChange={(event) => onLengthChange(Number(event.target.value))}
           className="mt-3 h-3 w-full cursor-pointer appearance-none rounded-full bg-slate-200 accent-violet-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 sm:mt-4"
-          aria-label="Password length"
+          aria-describedby="password-length-range"
         />
-        <div className="mt-1 flex justify-between text-[11px] text-slate-400">
+        <div id="password-length-range" className="mt-1 flex justify-between text-[11px] text-slate-500">
           <span>8 characters</span>
           <span>40 characters</span>
         </div>
@@ -116,12 +120,25 @@ function PasswordGenerator({
                 />
                 <span className="min-w-0">
                   <span className="block text-xs font-semibold text-slate-700">{optionLabel}</span>
-                  <span className="block font-mono text-[10px] text-slate-400">{example}</span>
+                  <span className="block font-mono text-[10px] text-slate-500">{example}</span>
                 </span>
               </label>
             ))}
           </div>
         </fieldset>
+
+        <label className="mt-4 flex min-h-14 cursor-pointer items-start gap-3 rounded-xl border border-slate-200 px-3.5 py-3 transition hover:border-violet-200 hover:bg-violet-50/40 focus-within:ring-2 focus-within:ring-violet-400 focus-within:ring-offset-1">
+          <input
+            type="checkbox"
+            checked={options.excludeAmbiguous}
+            onChange={() => onOptionsChange({ ...options, excludeAmbiguous: !options.excludeAmbiguous })}
+            className="mt-0.5 h-4 w-4 rounded border-slate-300 text-violet-600 accent-violet-600 focus:ring-violet-500"
+          />
+          <span>
+            <span className="block text-xs font-semibold text-slate-700">Exclude ambiguous characters</span>
+            <span className="mt-0.5 block text-xs leading-5 text-slate-600">Removes I, l, 1, O, 0, and | to make similar characters easier to tell apart.</span>
+          </span>
+        </label>
 
         <form onSubmit={handleSave} className="mt-6 border-t border-slate-100 pt-5">
           <label htmlFor="password-label" className="mb-2 block text-sm font-semibold text-slate-800">Save this password</label>
@@ -133,7 +150,7 @@ function PasswordGenerator({
               onChange={(event) => setLabel(event.target.value)}
               maxLength={60}
               placeholder="Add a label, e.g. Email account"
-              className="min-h-11 min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
+              className="min-h-11 min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-500 focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
             />
             <button
               type="submit"
@@ -146,11 +163,6 @@ function PasswordGenerator({
           </div>
         </form>
 
-        {error && (
-          <p role="alert" className="mt-4 rounded-xl border border-rose-100 bg-rose-50 px-3.5 py-2.5 text-xs leading-5 text-rose-700">
-            {error}
-          </p>
-        )}
       </div>
     </section>
   )
