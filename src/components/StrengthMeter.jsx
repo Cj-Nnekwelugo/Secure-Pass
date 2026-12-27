@@ -1,9 +1,9 @@
 import { getPasswordStrength } from '../utils/password.js'
 
 const colors = {
-  Weak: 'bg-rose-500',
-  Fair: 'bg-amber-400',
-  Good: 'bg-lime-500',
+  Weak: 'bg-rose-600',
+  Fair: 'bg-amber-500',
+  Good: 'bg-lime-600',
   Strong: 'bg-emerald-500',
 }
 
@@ -13,13 +13,14 @@ function StrengthMeter({ length, options }) {
   return (
     <div className="mt-5">
       <div className="mb-2 flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">Password strength</span>
-        <span className="text-xs font-semibold text-slate-700">{strength.label}</span>
+        <span id="password-strength-label" className="text-xs font-medium text-slate-300">Estimated password strength</span>
+        <span className="text-xs font-semibold text-white">{strength.label}</span>
       </div>
       <div
-        aria-label={`Password strength: ${strength.label}`}
+        aria-labelledby="password-strength-label"
+        aria-valuetext={`${strength.label}. Estimate based on password length and selected character types.`}
         aria-valuemax="4"
-        aria-valuemin="1"
+        aria-valuemin="0"
         aria-valuenow={strength.score}
         className="flex gap-1.5"
         role="meter"
@@ -27,10 +28,14 @@ function StrengthMeter({ length, options }) {
         {[1, 2, 3, 4].map((step) => (
           <span
             key={step}
-            className={`h-1.5 flex-1 rounded-full ${step <= strength.score ? colors[strength.label] : 'bg-slate-200'}`}
+            aria-hidden="true"
+            className={`h-1.5 flex-1 rounded-full ${step <= strength.score ? colors[strength.label] : 'bg-white/20'}`}
           />
         ))}
       </div>
+      <p className="mt-2 text-[11px] leading-4 text-slate-300">
+        An estimate from length and selected character types, not a guarantee.
+      </p>
     </div>
   )
 }
