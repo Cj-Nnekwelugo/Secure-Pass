@@ -4,11 +4,14 @@ A responsive password generator built with React, Vite, and Tailwind CSS. Passwo
 
 ## Features
 
-- Generate passwords from 8 to 40 characters with selectable lowercase, uppercase, number, and symbol sets.
-- Rate password strength with a visual meter.
+- Generate passwords from 8 to 40 characters with selectable lowercase, uppercase, number, and symbol sets. Every selected set is represented in the generated password.
+- Optionally exclude ambiguous characters (`I`, `l`, `1`, `O`, `0`, and `|`).
+- Estimate password strength from the selected length and character sets.
 - Copy or regenerate a password.
-- Save labeled passwords locally, then reveal, copy, or delete them.
+- Save labeled passwords locally, then reveal, copy, or confirm deletion.
 - Responsive, keyboard-accessible controls.
+
+Password generation uses `crypto.getRandomValues()` in the browser. Generated passwords are not sent to or logged by the app. Copying depends on browser clipboard support and permissions; if clipboard access is unavailable, select the password and copy it manually.
 
 ## Get started
 
