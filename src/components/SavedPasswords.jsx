@@ -3,6 +3,7 @@ import Icon from './Icon.jsx'
 
 function SavedPasswords({ passwords, error, onDelete, onCopy }) {
   const [revealed, setRevealed] = useState({})
+  const [confirmingDelete, setConfirmingDelete] = useState(null)
 
   return (
     <section aria-labelledby="saved-title" className="mt-8 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm shadow-slate-200/40 sm:p-7">
@@ -33,22 +34,22 @@ function SavedPasswords({ passwords, error, onDelete, onCopy }) {
             <Icon name="copy" className="h-[18px] w-[18px]" />
           </span>
           <p className="text-sm font-semibold text-slate-700">Nothing saved just yet</p>
-          <p className="mt-1 text-xs text-slate-400">Give a password a label to keep it here.</p>
+          <p className="mt-1 text-xs text-slate-500">Give a password a label to keep it here.</p>
         </div>
       ) : (
         <ul className="divide-y divide-slate-100">
           {passwords.map((item) => {
             const isRevealed = Boolean(revealed[item.id])
             return (
-              <li key={item.id} className="flex flex-wrap items-center gap-x-3 gap-y-3 py-3.5 first:pt-0 last:pb-0">
-                <div className="min-w-0 flex-1">
+              <li key={item.id} className="flex min-w-0 flex-col gap-2 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:gap-x-3">
+                <div className="w-full min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold text-slate-800">{item.label}</p>
-                  <p className="mt-1 break-all font-mono text-xs text-slate-500">
+                  <p className="mt-1 break-all font-mono text-xs leading-5 text-slate-600">
                     {isRevealed ? item.password : '•'.repeat(Math.min(item.password.length, 24))}
                     {!isRevealed && item.password.length > 24 && <span className="sr-only">, hidden password</span>}
                   </p>
                 </div>
-                <div className="flex shrink-0 items-center gap-1">
+                <div className="flex w-full shrink-0 items-center justify-end gap-1 sm:w-auto">
                   <button
                     type="button"
                     onClick={() => setRevealed((current) => ({ ...current, [item.id]: !current[item.id] }))}
@@ -67,13 +68,36 @@ function SavedPasswords({ passwords, error, onDelete, onCopy }) {
                   </button>
                   <button
                     type="button"
-                    onClick={() => onDelete(item.id)}
+                    onClick={() => setConfirmingDelete(item.id)}
                     aria-label={`Delete saved password for ${item.label}`}
-                    className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-rose-500"
+                    className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 transition hover:bg-rose-50 hover:text-rose-600 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-rose-500"
                   >
                     <Icon name="trash" />
                   </button>
                 </div>
+                {confirmingDelete === item.id && (
+                  <div className="flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-100 bg-rose-50 px-3 py-2 sm:basis-full">
+                    <p className="text-xs font-medium text-rose-800">Delete “{item.label}” from this browser?</p>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setConfirmingDelete(null)}
+                        className="min-h-9 rounded-lg px-3 text-xs font-semibold text-slate-700 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-violet-500"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (onDelete(item.id)) setConfirmingDelete(null)
+                        }}
+                        className="min-h-9 rounded-lg bg-rose-700 px-3 text-xs font-semibold text-white hover:bg-rose-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-700"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                )}
               </li>
             )
           })}
