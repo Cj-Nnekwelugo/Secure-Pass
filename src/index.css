@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: #a7f3d0;
+  color: #102b3f;
+}
+
 .footer-signature:hover {
   animation: footer-blink 0.8s steps(2, start) infinite;
   text-decoration: underline;
@@ -12,6 +21,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .footer-signature:hover {
     animation: none;
   }
