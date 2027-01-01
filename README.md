@@ -1,4 +1,4 @@
-# SecurePass
+# SicherPass
 
 A responsive password generator built with React, Vite, and Tailwind CSS. Passwords are generated in the browser with the Web Crypto API; the app does not send passwords to a server.
 
