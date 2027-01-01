@@ -30,7 +30,7 @@ function SavedPasswords({ passwords, error, onDelete, onCopy }) {
 
       {passwords.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-200 px-4 py-8 text-center">
-          <span className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-violet-50 text-violet-600">
+          <span className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
             <Icon name="copy" className="h-[18px] w-[18px]" />
           </span>
           <p className="text-sm font-semibold text-slate-700">Nothing saved just yet</p>
@@ -54,7 +54,7 @@ function SavedPasswords({ passwords, error, onDelete, onCopy }) {
                     type="button"
                     onClick={() => setRevealed((current) => ({ ...current, [item.id]: !current[item.id] }))}
                     aria-label={`${isRevealed ? 'Hide' : 'Reveal'} password for ${item.label}`}
-                    className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-violet-500"
+                    className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-emerald-700"
                   >
                     <Icon name={isRevealed ? 'eyeOff' : 'eye'} />
                   </button>
@@ -62,7 +62,7 @@ function SavedPasswords({ passwords, error, onDelete, onCopy }) {
                     type="button"
                     onClick={() => onCopy(item.password)}
                     aria-label={`Copy password for ${item.label}`}
-                    className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 transition hover:bg-violet-50 hover:text-violet-700 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-violet-500"
+                    className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 transition hover:bg-emerald-50 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-emerald-700"
                   >
                     <Icon name="copy" />
                   </button>
@@ -82,7 +82,7 @@ function SavedPasswords({ passwords, error, onDelete, onCopy }) {
                       <button
                         type="button"
                         onClick={() => setConfirmingDelete(null)}
-                        className="min-h-9 rounded-lg px-3 text-xs font-semibold text-slate-700 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-violet-500"
+                        className="min-h-9 rounded-lg px-3 text-xs font-semibold text-slate-700 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-emerald-700"
                       >
                         Cancel
                       </button>
