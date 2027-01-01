@@ -3,8 +3,8 @@ import { getPasswordStrength } from '../utils/password.js'
 const colors = {
   Weak: 'bg-rose-600',
   Fair: 'bg-amber-500',
-  Good: 'bg-lime-600',
-  Strong: 'bg-emerald-500',
+  Good: 'bg-emerald-400',
+  Strong: 'bg-teal-300',
 }
 
 function StrengthMeter({ length, options }) {
